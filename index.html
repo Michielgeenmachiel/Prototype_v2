@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eco-Score — Product Details</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&family=Fraunces:ital,wght@0,600;0,900;1,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-dark:  #1e4d3a;
+    --green-mid:   #2e6b52;
+    --green-soft:  #4a9070;
+    --green-pale:  #d4ede3;
+    --green-wash:  #eef7f2;
+    --sand:        #f5f0e8;
+    --sand-dark:   #e8e0d0;
+    --coral:       #c4523a;
+    --text-dark:   #1a2420;
+    --text-mid:    #3d5048;
+    --text-light:  #7a9488;
+    --radius:      12px;
+    /* survey extras */
+    --ink:         #0f1a14;
+    --green-s:     #4a9070;
+    --green-p:     #c8e8d8;
+    --green-w:     #eef7f2;
+    --sand-d:      #e8e0d0;
+    --amber:       #d4820a;
+    --white:       #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--sand);
+    color: var(--text-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--green-dark);
+    padding: 48px 24px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute;
+    top: -80px; right: -80px;
+    width: 300px; height: 300px; border-radius: 50%;
+    background: rgba(74,144,112,0.15);
+  }
+  .hero::after {
+    content: ''; position: absolute;
+    bottom: -60px; left: -40px;
+    width: 200px; height: 200px; border-radius: 50%;
+    background: rgba(74,144,112,0.10);
+  }
+  .hero-inner {
+    max-width: 480px; margin: 0 auto;
+    position: relative; z-index: 1;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 11px; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--green-pale);
+    border: 1px solid rgba(212,237,227,0.3);
+    border-radius: 20px; padding: 5px 14px; margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(38px, 8vw, 56px);
+    color: #fff; line-height: 1.05; margin-bottom: 16px; letter-spacing: -0.02em;
+  }
+  .hero h1 em { font-style: italic; color: var(--green-pale); }
+  .hero p {
+    font-size: 15px; color: rgba(255,255,255,0.65);
+    line-height: 1.7; max-width: 340px; margin-bottom: 36px;
+  }
+  .score-section {
+    display: flex; align-items: center; gap: 20px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: var(--radius); padding: 20px 24px; margin-bottom: 12px;
+  }
+  .score-letter {
+    font-family: 'DM Serif Display', serif;
+    font-size: 64px; line-height: 1; color: #fff;
+    width: 72px; text-align: center; position: relative;
+  }
+  .score-letter::after {
+    content: ''; position: absolute;
+    bottom: 4px; left: 50%; transform: translateX(-50%);
+    width: 48px; height: 3px; background: var(--coral); border-radius: 2px;
+  }
+  .score-meta { flex: 1; }
+  .score-label {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 4px;
+  }
+  .score-title { font-size: 16px; font-weight: 500; color: #fff; margin-bottom: 6px; }
+  .score-bar { height: 6px; background: rgba(255,255,255,0.12); border-radius: 3px; overflow: hidden; }
+  .score-bar-fill {
+    height: 100%; width: 20%; background: var(--coral);
+    border-radius: 3px; transition: width 1.2s cubic-bezier(.16,1,.3,1);
+  }
+  .score-note {
+    font-size: 12px; color: rgba(255,255,255,0.4); line-height: 1.5;
+    padding: 12px 16px; background: rgba(255,255,255,0.04);
+    border-radius: 8px; border-left: 2px solid var(--coral);
+  }
+
+  /* ── SCALE ── */
+  .scale-section { max-width: 480px; margin: 0 auto; padding: 32px 24px; }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px; color: var(--text-dark); margin-bottom: 16px;
+  }
+  .scale-bar {
+    display: flex; border-radius: var(--radius); overflow: hidden;
+    height: 52px; margin-bottom: 12px; gap: 2px;
+  }
+  .scale-item {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif; font-size: 22px; color: #fff;
+    position: relative; transition: flex 0.3s ease; cursor: default;
+  }
+  .scale-item.active { flex: 1.8; }
+  .scale-item span {
+    font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 500;
+    position: absolute; bottom: 5px; letter-spacing: 0.05em; opacity: 0.75;
+  }
+  .s-a { background: #2d7a4f; } .s-b { background: #5aaa6e; }
+  .s-c { background: #94c95e; } .s-d { background: #f5b730; }
+  .s-e { background: #c4523a; }
+  .scale-desc { font-size: 13px; color: var(--text-light); line-height: 1.6; }
+
+  /* ── DETAIL CARDS ── */
+  .details-section { max-width: 480px; margin: 0 auto; padding: 0 24px 32px; }
+  .card {
+    background: #fff; border-radius: var(--radius);
+    padding: 20px; margin-bottom: 12px; border: 1px solid var(--sand-dark);
+  }
+  .card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .card-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: var(--green-wash); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .card-icon svg { width: 18px; height: 18px; }
+  .card-title { font-size: 14px; font-weight: 500; color: var(--text-dark); }
+  .card-sub { font-size: 12px; color: var(--text-light); margin-top: 1px; }
+  .row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 0; border-bottom: 1px solid var(--sand); font-size: 13px;
+  }
+  .row:last-child { border-bottom: none; padding-bottom: 0; }
+  .row-label { color: var(--text-light); }
+  .row-value { font-weight: 500; color: var(--text-dark); }
+  .pill { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 500; }
+  .pill-bad  { background: #fde8e4; color: var(--coral); }
+  .pill-mid  { background: #fef3d7; color: #a06c00; }
+  .pill-good { background: var(--green-pale); color: var(--green-dark); }
+
+  /* ── ALTERNATIVES ── */
+  .alt-section { max-width: 480px; margin: 0 auto; padding: 0 24px 32px; }
+  .alt-card {
+    background: var(--green-wash); border-radius: var(--radius);
+    padding: 16px; display: flex; align-items: center; gap: 14px;
+    margin-bottom: 10px; border: 1px solid var(--green-pale);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .alt-card:hover { background: var(--green-pale); }
+  .alt-badge {
+    font-family: 'DM Serif Display', serif; font-size: 24px;
+    width: 44px; height: 44px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff;
+  }
+  .alt-info { flex: 1; }
+  .alt-name { font-size: 14px; font-weight: 500; color: var(--text-dark); }
+  .alt-sub  { font-size: 12px; color: var(--text-light); margin-top: 2px; }
+  .alt-arrow { color: var(--text-light); font-size: 18px; }
+
+  /* ══════════════════════════════════════════════════════
+     SURVEY TEASER SECTION
+  ══════════════════════════════════════════════════════ */
+  .survey-teaser {
+    max-width: 480px; margin: 0 auto;
+    padding: 0 24px 40px;
+  }
+
+  .teaser-card {
+    background: var(--green-dark);
+    border-radius: 20px;
+    padding: 28px 28px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .teaser-card::before {
+    content: '';
+    position: absolute; top: -50px; right: -50px;
+    width: 180px; height: 180px; border-radius: 50%;
+    background: rgba(74,144,112,0.18);
+    pointer-events: none;
+  }
+
+  .teaser-eyebrow {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 10px; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--green-pale);
+    border: 1px solid rgba(212,237,227,0.25);
+    border-radius: 20px; padding: 4px 12px; margin-bottom: 14px;
+  }
+
+  .teaser-card h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px; color: #fff; line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  .teaser-card h2 em { font-style: italic; color: var(--green-pale); }
+
+  .teaser-card p {
+    font-size: 13px; color: rgba(255,255,255,0.6);
+    line-height: 1.65; margin-bottom: 20px; max-width: 340px;
+  }
+
+  .teaser-steps {
+    display: flex; gap: 6px; margin-bottom: 22px; flex-wrap: wrap;
+  }
+  .teaser-step {
+    font-size: 11px; font-weight: 500;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.7);
+    border-radius: 20px; padding: 4px 11px;
+  }
+
+  .teaser-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+
+  .teaser-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #fff; color: var(--green-dark);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 500;
+    padding: 12px 22px; border-radius: 30px; border: none;
+    cursor: pointer; transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+  }
+  .teaser-cta:hover { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(0,0,0,0.18); }
+  .teaser-cta .arrow { font-size: 16px; }
+
+  .teaser-time {
+    font-size: 12px; color: rgba(255,255,255,0.4);
+    display: flex; align-items: center; gap: 5px;
+  }
+
+  /* ══════════════════════════════════════════════════════
+     SURVEY OVERLAY / INLINE PANEL
+  ══════════════════════════════════════════════════════ */
+  .survey-panel {
+    display: none;
+    max-width: 480px; margin: 0 auto;
+    padding: 0 24px 40px;
+  }
+  .survey-panel.open { display: block; }
+
+  /* Progress */
+  .survey-progress { margin-bottom: 16px; }
+  .progress-bar-track {
+    height: 3px; background: var(--sand-dark);
+    border-radius: 2px; overflow: hidden; margin-bottom: 6px;
+  }
+  .progress-bar-fill {
+    height: 100%; background: var(--green-soft); border-radius: 2px;
+    transition: width 0.5s cubic-bezier(.16,1,.3,1); width: 0%;
+  }
+  .progress-label {
+    font-size: 11px; font-weight: 500; color: var(--green-mid);
+    letter-spacing: 0.06em; text-transform: uppercase;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .close-survey {
+    background: none; border: none; cursor: pointer;
+    font-size: 13px; color: var(--text-light); padding: 0;
+    transition: color 0.15s;
+  }
+  .close-survey:hover { color: var(--text-dark); }
+
+  /* Step cards */
+  .step-card {
+    background: #fff; border-radius: 20px;
+    border: 1px solid var(--sand-dark); padding: 28px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+    display: none; opacity: 0; transform: translateY(16px);
+    transition: opacity 0.4s ease, transform 0.4s cubic-bezier(.16,1,.3,1);
+  }
+  .step-card.active  { display: block; }
+  .step-card.visible { opacity: 1; transform: translateY(0); }
+
+  .step-type {
+    display: inline-block; font-size: 10px; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    border-radius: 20px; padding: 4px 12px; margin-bottom: 14px;
+  }
+  .type-question { background: var(--green-wash); color: var(--green-mid); }
+  .type-summary  { background: #fef3d7; color: #7a4f00; }
+  .type-reveal   { background: var(--green-pale); color: var(--green-dark); }
+
+  .step-question {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(18px, 3.5vw, 23px); line-height: 1.25;
+    color: var(--green-dark); margin-bottom: 7px;
+  }
+  .step-sub { font-size: 13px; color: var(--text-light); margin-bottom: 20px; line-height: 1.5; }
+
+  /* Choices */
+  .choices { display: flex; flex-direction: column; gap: 9px; margin-bottom: 6px; }
+  .choice-btn {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--sand); border: 1.5px solid var(--sand-dark);
+    border-radius: 12px; padding: 13px 16px;
+    cursor: pointer; text-align: left;
+    font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--text-dark);
+    transition: all 0.15s; position: relative;
+  }
+  .choice-btn:hover { border-color: var(--green-soft); background: var(--green-wash); }
+  .choice-btn.correct { border-color: var(--green-soft); background: var(--green-wash); }
+  .choice-btn.wrong   { border-color: var(--coral); background: #fff5f3; }
+  .choice-btn.neutral { opacity: 0.35; pointer-events: none; }
+  .choice-icon { font-size: 20px; flex-shrink: 0; width: 28px; text-align: center; }
+  .choice-label { flex: 1; }
+  .choice-badge {
+    font-size: 11px; font-weight: 500; padding: 3px 9px;
+    border-radius: 20px; opacity: 0; transition: opacity 0.2s;
+  }
+  .choice-btn.correct .choice-badge { opacity: 1; background: var(--green-pale); color: var(--green-dark); }
+  .choice-btn.wrong   .choice-badge { opacity: 1; background: #fddcdc; color: var(--coral); }
+
+  /* Feedback */
+  .feedback-box {
+    margin-top: 16px; border-radius: 10px; padding: 16px 18px;
+    display: none; opacity: 0; transition: opacity 0.3s;
+  }
+  .feedback-box.show { display: block; opacity: 1; }
+  .feedback-box.good { background: var(--green-wash); border-left: 3px solid var(--green-soft); }
+  .feedback-box.ok   { background: #fff8e8; border-left: 3px solid var(--amber); }
+  .feedback-box .feedback-head { font-weight: 600; font-size: 13px; margin-bottom: 5px; }
+  .feedback-box p { font-size: 13px; line-height: 1.6; color: var(--text-dark); }
+
+  /* Next btn */
+  .next-btn {
+    display: none; margin-top: 16px;
+    background: var(--green-dark); color: #fff; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+    padding: 11px 22px; border-radius: 30px;
+    transition: transform 0.15s, background 0.15s;
+  }
+  .next-btn:hover { transform: translateY(-1px); background: var(--green-mid); }
+  .next-btn.show  { display: inline-flex; align-items: center; gap: 7px; }
+
+  /* Summary list */
+  .summary-items { list-style: none; padding: 0; margin: 14px 0; }
+  .summary-items li {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 9px 0; border-bottom: 1px solid var(--sand); font-size: 13px; line-height: 1.5;
+  }
+  .summary-items li:last-child { border-bottom: none; }
+  .summary-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green-soft); flex-shrink: 0; margin-top: 5px; }
+
+  /* Grade picker */
+  .grade-picker { display: flex; gap: 8px; margin: 16px 0; flex-wrap: wrap; }
+  .grade-btn {
+    flex: 1; min-width: 46px;
+    font-family: 'DM Serif Display', serif; font-size: 24px; font-weight: 900;
+    border: 2px solid transparent; border-radius: 10px; padding: 12px 6px;
+    cursor: pointer; text-align: center; transition: all 0.15s; background: var(--sand);
+  }
+  .grade-btn[data-g="A"] { color: #1a5f35; } .grade-btn[data-g="B"] { color: #3a8050; }
+  .grade-btn[data-g="C"] { color: #6a9030; } .grade-btn[data-g="D"] { color: #c47020; }
+  .grade-btn[data-g="E"] { color: var(--coral); }
+  .grade-btn:hover, .grade-btn.selected { border-color: currentColor; background: #fff; transform: scale(1.06); }
+
+  /* Scale row (survey) */
+  .scale-row { display: flex; gap: 4px; margin: 14px 0; }
+  .scale-seg { flex: 1; height: 7px; border-radius: 4px; transition: opacity 0.3s; }
+  .scale-seg.dim { opacity: 0.18; }
+
+  /* Reveal */
+  .reveal-score {
+    display: flex; align-items: center; gap: 16px;
+    background: var(--green-dark); border-radius: 14px; padding: 20px;
+    margin: 16px 0; color: #fff;
+  }
+  .reveal-letter {
+    font-family: 'DM Serif Display', serif;
+    font-size: 60px; font-weight: 900; line-height: 1; flex-shrink: 0;
+  }
+  .reveal-info h3 { font-size: 15px; font-weight: 600; margin-bottom: 5px; }
+  .reveal-info p  { font-size: 12px; opacity: 0.7; line-height: 1.5; }
+
+  /* Final */
+  .final-stamp { text-align: center; padding: 24px 16px; }
+  .stamp-circle {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: var(--green-dark);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; margin: 0 auto 16px;
+  }
+  .final-stamp h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 19px; color: var(--green-dark); margin-bottom: 8px;
+  }
+  .final-stamp p { font-size: 13px; color: var(--text-light); line-height: 1.6; margin-bottom: 16px; }
+  .badge-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 20px; }
+  .survey-badge {
+    font-size: 11px; font-weight: 500;
+    background: var(--green-wash); color: var(--green-mid);
+    border: 1px solid var(--green-pale); border-radius: 20px; padding: 5px 12px;
+  }
+  .restart-btn {
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+    background: none; border: 1.5px solid var(--green-mid);
+    color: var(--green-mid); border-radius: 30px; padding: 9px 20px;
+    cursor: pointer; transition: all 0.15s;
+  }
+  .restart-btn:hover { background: var(--green-dark); color: #fff; border-color: var(--green-dark); }
+
+  @keyframes pop { 0%{transform:scale(0.8);opacity:0} 60%{transform:scale(1.06)} 100%{transform:scale(1);opacity:1} }
+  .pop { animation: pop 0.3s ease forwards; }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--green-dark); color: rgba(255,255,255,0.5);
+    text-align: center; padding: 24px; font-size: 12px; line-height: 1.8;
+  }
+  .footer strong { color: rgba(255,255,255,0.8); }
+
+  /* ── ENTRY ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-inner > * { opacity: 0; animation: fadeUp 0.6s ease forwards; }
+  .tag           { animation-delay: 0.05s; }
+  .hero h1       { animation-delay: 0.15s; }
+  .hero p        { animation-delay: 0.25s; }
+  .score-section { animation-delay: 0.35s; }
+  .score-note    { animation-delay: 0.42s; }
+  .card, .alt-card, .scale-section { opacity: 0; animation: fadeUp 0.5s ease forwards; }
+  .scale-section          { animation-delay: 0.1s; }
+  .card:nth-child(1)      { animation-delay: 0.15s; }
+  .card:nth-child(2)      { animation-delay: 0.25s; }
+  .card:nth-child(3)      { animation-delay: 0.35s; }
+  .alt-card:nth-child(2)  { animation-delay: 0.1s; }
+  .alt-card:nth-child(3)  { animation-delay: 0.2s; }
+  .teaser-card { opacity: 0; animation: fadeUp 0.5s ease 0.45s forwards; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="tag">Eco-Score — Product details</div>
+    <h1>This item<br>scores a <em>D.</em></h1>
+    <p>Here is a full breakdown of the environmental impact of this garment, and better alternatives at a similar price.</p>
+    <div class="score-section">
+      <div class="score-letter">D</div>
+      <div class="score-meta">
+        <div class="score-label">Overall eco-score</div>
+        <div class="score-title">Low sustainability</div>
+        <div class="score-bar"><div class="score-bar-fill" id="scoreBar"></div></div>
+      </div>
+    </div>
+    <div class="score-note">
+      This garment ranks in the bottom 30% of items in its category. Switching to an A or B rated alternative avoids roughly 8 kg of CO&#8322; per item.
+    </div>
+  </div>
+</section>
+
+<!-- SCALE -->
+<section class="scale-section">
+  <div class="section-title">How the scale works</div>
+  <div class="scale-bar">
+    <div class="scale-item s-a">A<span>Best</span></div>
+    <div class="scale-item s-b">B</div>
+    <div class="scale-item s-c">C</div>
+    <div class="scale-item s-d active">D<span>This item</span></div>
+    <div class="scale-item s-e">E<span>Worst</span></div>
+  </div>
+  <p class="scale-desc">The score is based on raw material sourcing, energy use in production, transport distance, estimated garment lifespan, and end-of-life recyclability.</p>
+</section>
+
+<!-- DETAIL CARDS -->
+<section class="details-section">
+  <div class="section-title">Full breakdown</div>
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2e6b52" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7z"/><circle cx="12" cy="9" r="2.5"/>
+        </svg>
+      </div>
+      <div>
+        <div class="card-title">Materials & origin</div>
+        <div class="card-sub">Where this garment comes from</div>
+      </div>
+    </div>
+    <div class="row"><span class="row-label">Primary material</span><span class="row-value">100% polyester</span></div>
+    <div class="row"><span class="row-label">Material source</span><span class="pill pill-bad">Conventional (fossil-based)</span></div>
+    <div class="row"><span class="row-label">Country of manufacture</span><span class="row-value">Bangladesh</span></div>
+    <div class="row"><span class="row-label">Transport distance</span><span class="row-value">~8,200 km</span></div>
+    <div class="row"><span class="row-label">Living wage paid</span><span class="pill pill-bad">Not verified</span></div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2e6b52" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12h4l3-9 4 18 3-9h4"/>
+        </svg>
+      </div>
+      <div>
+        <div class="card-title">Environmental impact</div>
+        <div class="card-sub">CO&#8322; and resource use</div>
+      </div>
+    </div>
+    <div class="row"><span class="row-label">CO&#8322; footprint</span><span class="pill pill-bad">~12.4 kg CO&#8322;</span></div>
+    <div class="row"><span class="row-label">Water consumption</span><span class="row-value">~2,700 litres</span></div>
+    <div class="row"><span class="row-label">Microplastic release</span><span class="pill pill-bad">High risk (synthetic)</span></div>
+    <div class="row"><span class="row-label">End-of-life recyclability</span><span class="pill pill-mid">Partial</span></div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2e6b52" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="card-title">Durability & longevity</div>
+        <div class="card-sub">How long it is designed to last</div>
+      </div>
+    </div>
+    <div class="row"><span class="row-label">Expected lifespan</span><span class="pill pill-bad">&lt; 10 washes</span></div>
+    <div class="row"><span class="row-label">Repairability</span><span class="pill pill-bad">Low</span></div>
+    <div class="row"><span class="row-label">Brand take-back scheme</span><span class="row-value">No</span></div>
+  </div>
+</section>
+
+<!-- ALTERNATIVES -->
+<section class="alt-section">
+  <div class="section-title">Better alternatives</div>
+  <a class="alt-card" href="#">
+    <div class="alt-badge s-a">A</div>
+    <div class="alt-info">
+      <div class="alt-name">Organic cotton tee — similar style</div>
+      <div class="alt-sub">GOTS certified · Made in Portugal · ~€22</div>
+    </div>
+    <div class="alt-arrow">›</div>
+  </a>
+  <a class="alt-card" href="#">
+    <div class="alt-badge s-b">B</div>
+    <div class="alt-info">
+      <div class="alt-name">Recycled polyester blend</div>
+      <div class="alt-sub">50% recycled content · Fair trade · ~€18</div>
+    </div>
+    <div class="alt-arrow">›</div>
+  </a>
+  <a class="alt-card" href="#">
+    <div class="alt-badge s-b">B</div>
+    <div class="alt-info">
+      <div class="alt-name">Second-hand — same brand &amp; size</div>
+      <div class="alt-sub">Vinted · Pre-owned · ~€6</div>
+    </div>
+    <div class="alt-arrow">›</div>
+  </a>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     SURVEY TEASER — appears after alternatives
+══════════════════════════════════════════════════════ -->
+<section class="survey-teaser" id="surveyTeaser">
+  <div class="teaser-card">
+    <div class="teaser-eyebrow">
+      <span>📖</span> 5-min guide
+    </div>
+    <h2>Curious <em>why</em> this scores a D?</h2>
+    <p>Most people can't explain what makes one garment better than another. In six short steps, you'll learn to read any label yourself — no jargon, no lectures.</p>
+    <div class="teaser-steps">
+      <span class="teaser-step">Material</span>
+      <span class="teaser-step">Production</span>
+      <span class="teaser-step">Transport</span>
+      <span class="teaser-step">Washing</span>
+      <span class="teaser-step">Longevity</span>
+      <span class="teaser-step">End of life</span>
+    </div>
+    <div class="teaser-actions">
+      <button class="teaser-cta" onclick="openSurvey()">
+        Learn how it works <span class="arrow">→</span>
+      </button>
+      <span class="teaser-time">⏱ ~5 minutes</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     SURVEY PANEL — slides in below teaser
+══════════════════════════════════════════════════════ -->
+<section class="survey-panel" id="surveyPanel">
+
+  <div class="survey-progress">
+    <div class="progress-bar-track">
+      <div class="progress-bar-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-label">
+      <span id="progressLabel">Step 1 of 13</span>
+      <button class="close-survey" onclick="closeSurvey()">✕ Close</button>
+    </div>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="step-card" id="step-1">
+    <div class="step-type type-question">Factor 1 · Material</div>
+    <div class="step-question">Quick — which material uses more water to produce?</div>
+    <div class="step-sub">Pick your gut instinct.</div>
+    <div class="choices">
+      <button class="choice-btn" onclick="choose(this,false,1)">
+        <span class="choice-icon">🧴</span><span class="choice-label">Polyester (from plastic)</span><span class="choice-badge">✓ Correct</span>
+      </button>
+      <button class="choice-btn" onclick="choose(this,true,1)">
+        <span class="choice-icon">🌿</span><span class="choice-label">Cotton (grown as a crop)</span><span class="choice-badge">✓ Correct</span>
+      </button>
+    </div>
+    <div class="feedback-box good" id="fb-1">
+      <div class="feedback-head">💧 Cotton is surprisingly thirsty.</div>
+      <p>A single cotton t-shirt needs ~2,700 litres of water to produce. Polyester uses almost none — but comes with a different problem.</p>
+    </div>
+    <button class="next-btn" id="next-1" onclick="goTo(2)">Next → <span>Polyester's hidden cost</span></button>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step-card" id="step-2">
+    <div class="step-type type-question">Factor 1 · Material</div>
+    <div class="step-question">So polyester wins on water — what's its hidden cost?</div>
+    <div class="step-sub">Think about what it's made from.</div>
+    <div class="choices">
+      <button class="choice-btn" onclick="choose(this,false,2)">
+        <span class="choice-icon">☀️</span><span class="choice-label">It fades faster in sunlight</span><span class="choice-badge">Not quite</span>
+      </button>
+      <button class="choice-btn" onclick="choose(this,true,2)">
+        <span class="choice-icon">🔬</span><span class="choice-label">It releases microplastics every wash</span><span class="choice-badge">✓ Exactly</span>
+      </button>
+      <button class="choice-btn" onclick="choose(this,false,2)">
+        <span class="choice-icon">💸</span><span class="choice-label">It's more expensive to dye</span><span class="choice-badge">Not quite</span>
+      </button>
+    </div>
+    <div class="feedback-box good" id="fb-2">
+      <div class="feedback-head">🔬 Microplastics are invisible — but real.</div>
+      <p>Every polyester wash releases thousands of plastic fibres into waterways. Neither material is perfect — context matters.</p>
+    </div>
+    <button class="next-btn" id="next-2" onclick="goTo(3)">Next → <span>Summary</span></button>
+  </div>
+
+  <!-- SUMMARY 1 -->
+  <div class="step-card" id="step-3">
+    <div class="step-type type-summary">✦ What you've learned so far</div>
+    <div class="step-question">Material is a trade-off, not a simple answer.</div>
+    <ul class="summary-items">
+      <li><div class="summary-dot"></div><div>Cotton uses vast amounts of water, especially in dry regions like India or Pakistan.</div></li>
+      <li><div class="summary-dot"></div><div>Polyester is petroleum-based and sheds microplastics with every wash.</div></li>
+      <li><div class="summary-dot"></div><div><strong>Look for:</strong> "recycled polyester" or "organic cotton" — both cut these harms significantly.</div></li>
+    </ul>
+    <button class="next-btn show" onclick="goTo(4)">Got it → <span>Factor 2: Production</span></button>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="step-card" id="step-4">
+    <div class="step-type type-question">Factor 2 · Production</div>
+    <div class="step-question">Same shirt, two factories. Which is likely greener?</div>
+    <div class="step-sub">Both use the same cotton fabric.</div>
+    <div class="choices">
+      <button class="choice-btn" onclick="choose(this,true,4)">
+        <span class="choice-icon">🇵🇹</span><span class="choice-label">Made in Portugal (EU regulations, renewable energy)</span><span class="choice-badge">✓ Right</span>
+      </button>
+      <button class="choice-btn" onclick="choose(this,false,4)">
+        <span class="choice-icon">🇧🇩</span><span class="choice-label">Made in Bangladesh (coal grid, lower wages)</span><span class="choice-badge">Close, but…</span>
+      </button>
+    </div>
+    <div class="feedback-box good" id="fb-4">
+      <div class="feedback-head">🏭 Where it's made matters as much as what it's made of.</div>
+      <p>EU factories face strict environmental laws and use more renewable energy. Bangladesh runs mostly on coal. Same shirt — very different footprint.</p>
+    </div>
+    <button class="next-btn" id="next-4" onclick="goTo(5)">Next → <span>Transport</span></button>
+  </div>
+
+  <!-- STEP 5 -->
+  <div class="step-card" id="step-5">
+    <div class="step-type type-question">Factor 3 · Transport</div>
+    <div class="step-question">A shirt travels 8,000 km by ship. How much CO₂ does that add?</div>
+    <div class="choices">
+      <button class="choice-btn" onclick="choose(this,false,5)">
+        <span class="choice-icon">🚢</span><span class="choice-label">A lot — transport is the biggest factor</span><span class="choice-badge">Not quite</span>
+      </button>
+      <button class="choice-btn" onclick="choose(this,true,5)">
+        <span class="choice-icon">🔹</span><span class="choice-label">Surprisingly little — ships are efficient per kg</span><span class="choice-badge">✓ Correct</span>
+      </button>
+      <button class="choice-btn" onclick="choose(this,false,5)">
+        <span class="choice-icon">✈️</span><span class="choice-label">Only matters if it flies by air freight</span><span class="choice-badge">Partly true!</span>
+      </button>
+    </div>
+    <div class="feedback-box ok" id="fb-5">
+      <div class="feedback-head">🚢 Ships are efficient — planes are not.</div>
+      <p>Ocean freight adds maybe 1–2% to total footprint. Air freight is 50× worse per kg. "Express shipping" as a default is a major red flag.</p>
+    </div>
+    <button class="next-btn" id="next-5" onclick="goTo(6)">Next → <span>Summary</span></button>
+  </div>
+
+  <!-- SUMMARY 2 -->
+  <div class="step-card" id="step-6">
+    <div class="step-type type-summary">✦ Halfway check-in</div>
+    <div class="step-question">You're reading labels better already.</div>
+    <ul class="summary-items">
+      <li><div class="summary-dot"></div><div>Production country signals energy grid, labour standards, and regulation quality.</div></li>
+      <li><div class="summary-dot"></div><div>Ship transport is low-impact. Air freight is a red flag — watch for default express shipping.</div></li>
+      <li><div class="summary-dot"></div><div><strong>Label clue:</strong> "Made in EU/Portugal/Turkey" often signals a lower production footprint.</div></li>
+    </ul>
+    <button class="next-btn show" onclick="goTo(7)">Keep going → <span>Factor 4: Washing</span></button>
+  </div>
+
+  <!-- STEP 7 -->
+  <div class="step-card" id="step-7">
+    <div class="step-type type-question">Factor 4 · Usage phase</div>
+    <div class="step-question">Where does most of a garment's lifetime carbon come from?</div>
+    <div class="choices">
+      <button class="choice-btn" onclick="choose(this,false,7)">
+        <span class="choice-icon">🏭</span><span class="choice-label">Manufacturing — making it in the first place</span><span class="choice-badge">For synthetics, yes — but…</span>
+      </button>
+      <button class="choice-btn" onclick="choose(this,true,7)">
+        <span class="choice-icon">🫧</span><span class="choice-label">Washing and drying — every single cycle</span><span class="choice-badge">✓ For many garments, yes</span>
+      </button>
+      <button class="choice-btn" onclick="choose(this,false,7)">
+        <span class="choice-icon">🗑️</span><span class="choice-label">Disposal — when it's thrown away</span><span class="choice-badge">Small fraction</span>
+      </button>
+    </div>
+    <div class="feedback-box good" id="fb-7">
+      <div class="feedback-head">🫧 How you care for it matters enormously.</div>
+      <p>For cotton washed regularly at 60°C, use phase can be over 50% of lifetime carbon. Cold wash + line dry reduces this by ~75%.</p>
+    </div>
+    <button class="next-btn" id="next-7" onclick="goTo(8)">Next → <span>Longevity</span></button>
+  </div>
+
+  <!-- STEP 8 -->
+  <div class="step-card" id="step-8">
+    <div class="step-type type-question">Factor 5 · Longevity</div>
+    <div class="step-question">Shirt A lasts 2 years. Shirt B lasts 8 years and costs 3× more. Which has a lower footprint per wear?</div>
+    <div class="choices">
+      <button class="choice-btn" onclick="choose(this,false,8)">
+        <span class="choice-icon">💰</span><span class="choice-label">Shirt A — cheaper, so less resource-intensive</span><span class="choice-badge">Not quite</span>
+      </button>
+      <button class="choice-btn" onclick="choose(this,true,8)">
+        <span class="choice-icon">⏳</span><span class="choice-label">Shirt B — spread the same production cost across 4× more wears</span><span class="choice-badge">✓ Exactly</span>
+      </button>
+    </div>
+    <div class="feedback-box good" id="fb-8">
+      <div class="feedback-head">⏳ Longevity divides the footprint.</div>
+      <p>If both shirts cost ~15 kg CO₂ to make, Shirt A costs 7.5 kg per year of use. Shirt B costs less than 2 kg per year. Durability is deeply underrated.</p>
+    </div>
+    <button class="next-btn" id="next-8" onclick="goTo(9)">Next → <span>End of life</span></button>
+  </div>
+
+  <!-- STEP 9 -->
+  <div class="step-card" id="step-9">
+    <div class="step-type type-question">Factor 6 · End of life</div>
+    <div class="step-question">You drop a polyester shirt in a textile recycling bin. What actually happens?</div>
+    <div class="choices">
+      <button class="choice-btn" onclick="choose(this,false,9)">
+        <span class="choice-icon">♻️</span><span class="choice-label">It becomes a new shirt — closed-loop recycling</span><span class="choice-badge">Rarely, sadly</span>
+      </button>
+      <button class="choice-btn" onclick="choose(this,false,9)">
+        <span class="choice-icon">🪣</span><span class="choice-label">It goes straight to landfill</span><span class="choice-badge">Not always</span>
+      </button>
+      <button class="choice-btn" onclick="choose(this,true,9)">
+        <span class="choice-icon">🔄</span><span class="choice-label">It's probably downcycled — insulation, rags, or filling</span><span class="choice-badge">✓ Most likely</span>
+      </button>
+    </div>
+    <div class="feedback-box ok" id="fb-9">
+      <div class="feedback-head">🔄 Most "recycling" isn't circular yet.</div>
+      <p>True fibre-to-fibre recycling barely exists at scale. The most sustainable end-of-life is: repair → resell → donate → then bin.</p>
+    </div>
+    <button class="next-btn" id="next-9" onclick="goTo(10)">Next → <span>Full summary</span></button>
+  </div>
+
+  <!-- SUMMARY 3 -->
+  <div class="step-card" id="step-10">
+    <div class="step-type type-summary">✦ You now know all 6 factors</div>
+    <div class="step-question">Here's your full mental model.</div>
+    <ul class="summary-items">
+      <li><div class="summary-dot"></div><div><strong>Material:</strong> Recycled or organic beats virgin synthetic or conventional cotton.</div></li>
+      <li><div class="summary-dot"></div><div><strong>Production:</strong> EU/nearby factory = lower energy & labour risk.</div></li>
+      <li><div class="summary-dot"></div><div><strong>Transport:</strong> Ship is fine. Air freight is a red flag.</div></li>
+      <li><div class="summary-dot"></div><div><strong>Washing:</strong> Cold wash + line dry cuts footprint by ~75%.</div></li>
+      <li><div class="summary-dot"></div><div><strong>Longevity:</strong> 4× longer life = 4× lower footprint per wear.</div></li>
+      <li><div class="summary-dot"></div><div><strong>End of life:</strong> Repair → resell → donate before binning.</div></li>
+    </ul>
+    <button class="next-btn show" onclick="goTo(11)">Now → <span>Guess the score</span></button>
+  </div>
+
+  <!-- STEP 11 — GUESS -->
+  <div class="step-card" id="step-11">
+    <div class="step-type type-reveal">The moment of truth</div>
+    <div class="step-question">What Eco-Score would you give this shirt?</div>
+    <div class="step-sub">Virgin polyester · Made in Bangladesh · Fast fashion chain · Lifespan ~1 year.</div>
+    <div class="scale-row">
+      <div class="scale-seg s-a"></div><div class="scale-seg s-b"></div>
+      <div class="scale-seg s-c"></div><div class="scale-seg s-d"></div><div class="scale-seg s-e"></div>
+    </div>
+    <div class="grade-picker" id="gradePicker">
+      <button class="grade-btn" data-g="A" onclick="pickGrade(this)">A</button>
+      <button class="grade-btn" data-g="B" onclick="pickGrade(this)">B</button>
+      <button class="grade-btn" data-g="C" onclick="pickGrade(this)">C</button>
+      <button class="grade-btn" data-g="D" onclick="pickGrade(this)">D</button>
+      <button class="grade-btn" data-g="E" onclick="pickGrade(this)">E</button>
+    </div>
+    <div class="feedback-box" id="fb-11" style="display:none"></div>
+    <button class="next-btn" id="next-11" onclick="goTo(12)">See the real score →</button>
+  </div>
+
+  <!-- STEP 12 — REVEAL -->
+  <div class="step-card" id="step-12">
+    <div class="step-type type-reveal">✦ Real Eco-Score</div>
+    <div class="step-question">Here's what the database says.</div>
+    <div class="reveal-score">
+      <div class="reveal-letter">D</div>
+      <div class="reveal-info">
+        <h3>Score: D · Low sustainability</h3>
+        <p>Virgin polyester + Bangladesh production + ~1 year lifespan = high climate, high chemistry, very low durability score.</p>
+      </div>
+    </div>
+    <div class="scale-row">
+      <div class="scale-seg s-a dim"></div><div class="scale-seg s-b dim"></div>
+      <div class="scale-seg s-c dim"></div><div class="scale-seg s-d"></div><div class="scale-seg s-e dim"></div>
+    </div>
+    <p style="font-size:13px;color:var(--text-light);margin:12px 0 16px;line-height:1.6">
+      The biggest gap: <strong>lifespan</strong>. If worn for 4+ years and washed cold, this shirt would move to a C. You control how long you keep things.
+    </p>
+    <div id="gapMessage" style="font-size:13px;padding:13px 15px;border-radius:10px;margin-bottom:14px;line-height:1.6"></div>
+    <button class="next-btn show" onclick="goTo(13)">Finish →</button>
+  </div>
+
+  <!-- STEP 13 — FINAL -->
+  <div class="step-card" id="step-13">
+    <div class="final-stamp">
+      <div class="stamp-circle">🌿</div>
+      <h2>You now know how to spot low-impact clothing in under 10 seconds.</h2>
+      <p>Check the label. Ask: what material? Where was it made? Will it last? Three questions that put you ahead of most shoppers.</p>
+      <div class="badge-row">
+        <span class="survey-badge">Material ✓</span>
+        <span class="survey-badge">Production ✓</span>
+        <span class="survey-badge">Transport ✓</span>
+        <span class="survey-badge">Washing ✓</span>
+        <span class="survey-badge">Longevity ✓</span>
+        <span class="survey-badge">End of life ✓</span>
+      </div>
+      <button class="restart-btn" onclick="restartSurvey()">↺ Take it again</button>
+    </div>
+  </div>
+
+</section><!-- /survey-panel -->
+
+<!-- FOOTER -->
+<footer class="footer">
+  <strong>Eco-Score</strong> — prototype v0.1<br>
+  Data on this page is illustrative and for demonstration purposes only.<br>
+  Built by Team 21 · Tilburg University · 2026
+</footer>
+
+<script>
+  // Score bar
+  window.addEventListener('load', () => {
+    setTimeout(() => { document.getElementById('scoreBar').style.width = '20%'; }, 600);
+  });
+
+  // ── Survey state ──────────────────────────────────────────
+  const TOTAL_STEPS = 13;
+  let currentStep = 0;
+  let userGrade = null;
+
+  function openSurvey() {
+    const teaser = document.getElementById('surveyTeaser');
+    const panel  = document.getElementById('surveyPanel');
+    teaser.style.display = 'none';
+    panel.classList.add('open');
+    goTo(1);
+    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function closeSurvey() {
+    document.getElementById('surveyPanel').classList.remove('open');
+    document.getElementById('surveyTeaser').style.display = 'block';
+    // reset
+    restartSurvey(true);
+    document.getElementById('surveyTeaser').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function goTo(n) {
+    if (currentStep > 0) {
+      const prev = document.getElementById('step-' + currentStep);
+      if (prev) { prev.classList.remove('visible'); setTimeout(() => prev.classList.remove('active'), 350); }
+    }
+    currentStep = n;
+    updateProgress(n);
+    setTimeout(() => {
+      const card = document.getElementById('step-' + n);
+      if (!card) return;
+      card.classList.add('active');
+      card.getBoundingClientRect();
+      setTimeout(() => card.classList.add('visible'), 20);
+      card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 380);
+  }
+
+  function updateProgress(n) {
+    const pct = ((n - 1) / TOTAL_STEPS) * 100;
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressLabel').textContent = `Step ${n} of ${TOTAL_STEPS}`;
+  }
+
+  function choose(btn, isCorrect, stepNum) {
+    const card = document.getElementById('step-' + stepNum);
+    card.querySelectorAll('.choice-btn').forEach(b => {
+      b.classList.add(b === btn ? (isCorrect ? 'correct' : 'wrong') : 'neutral');
+      b.disabled = true;
+    });
+    const fb = document.getElementById('fb-' + stepNum);
+    if (fb) { fb.classList.add('show', isCorrect ? 'good' : 'ok'); }
+    const nextBtn = document.getElementById('next-' + stepNum);
+    if (nextBtn) nextBtn.classList.add('show');
+  }
+
+  function pickGrade(btn) {
+    document.querySelectorAll('.grade-btn').forEach(b => b.classList.remove('selected', 'pop'));
+    btn.classList.add('selected', 'pop');
+    userGrade = btn.dataset.g;
+    const fb = document.getElementById('fb-11');
+    const nextBtn = document.getElementById('next-11');
+    const msgs = {
+      'A': { t: '🌿 Optimistic! A is top tier — recycled materials, local production, long lifespan. This shirt misses on every factor.', c: 'ok' },
+      'B': { t: '🙂 Close in spirit, but B requires at least 2 strong factors. This shirt has none.', c: 'ok' },
+      'C': { t: '👀 C is average. This shirt is below average — high-carbon material, distant production, short lifespan.', c: 'ok' },
+      'D': { t: '✓ Well reasoned! D reflects high-impact material, energy-intensive production, and short lifespan — all three working against it.', c: 'good' },
+      'E': { t: '🔥 Almost — E is for the very worst (e.g. leather from Brazil + air freight). This shirt is bad, not the absolute worst.', c: 'ok' },
+    };
+    const m = msgs[userGrade];
+    fb.textContent = m.t;
+    fb.className = `feedback-box show ${m.c}`;
+    fb.style.display = 'block';
+    nextBtn.classList.add('show');
+    const gapDiv = document.getElementById('gapMessage');
+    if (userGrade === 'D') {
+      gapDiv.textContent = '✓ You nailed it. The reasoning you built through this survey matched the actual score.';
+      gapDiv.style.cssText = 'font-size:13px;padding:13px 15px;border-radius:10px;margin-bottom:14px;line-height:1.6;background:#eef7f2;color:#1e4d3a;border-left:3px solid #4a9070';
+    } else {
+      gapDiv.textContent = `You guessed ${userGrade}, the real score is D. The gap is usually one overlooked factor — here, longevity and production energy both work against this garment.`;
+      gapDiv.style.cssText = 'font-size:13px;padding:13px 15px;border-radius:10px;margin-bottom:14px;line-height:1.6;background:#fef3d7;color:#7a4f00;border-left:3px solid #d4820a';
+    }
+  }
+
+  function restartSurvey(silent = false) {
+    document.querySelectorAll('.step-card').forEach(c => c.classList.remove('active','visible'));
+    document.querySelectorAll('.choice-btn').forEach(b => {
+      b.classList.remove('correct','wrong','neutral'); b.disabled = false;
+    });
+    document.querySelectorAll('.feedback-box').forEach(f => {
+      f.classList.remove('show','good','ok'); f.style.display = '';
+    });
+    document.querySelectorAll('#surveyPanel .next-btn').forEach(b => {
+      if (b.closest('#step-3') || b.closest('#step-6') || b.closest('#step-10')) return;
+      b.classList.remove('show');
+    });
+    document.querySelectorAll('.grade-btn').forEach(b => b.classList.remove('selected','pop'));
+    userGrade = null; currentStep = 0;
+    if (!silent) goTo(1);
+  }
+</script>
+</body>
+</html>
