@@ -20,7 +20,6 @@
     --text-mid:    #3d5048;
     --text-light:  #7a9488;
     --radius:      12px;
-    /* survey extras */
     --ink:         #0f1a14;
     --green-s:     #4a9070;
     --green-p:     #c8e8d8;
@@ -39,7 +38,6 @@
     overflow-x: hidden;
   }
 
-  /* ── HERO ── */
   .hero {
     background: var(--green-dark);
     padding: 48px 24px 64px;
@@ -112,7 +110,6 @@
     border-radius: 8px; border-left: 2px solid var(--coral);
   }
 
-  /* ── SCALE ── */
   .scale-section { max-width: 480px; margin: 0 auto; padding: 32px 24px; }
   .section-title {
     font-family: 'DM Serif Display', serif;
@@ -137,7 +134,6 @@
   .s-e { background: #c4523a; }
   .scale-desc { font-size: 13px; color: var(--text-light); line-height: 1.6; }
 
-  /* ── DETAIL CARDS ── */
   .details-section { max-width: 480px; margin: 0 auto; padding: 0 24px 32px; }
   .card {
     background: #fff; border-radius: var(--radius);
@@ -163,7 +159,6 @@
   .pill-mid  { background: #fef3d7; color: #a06c00; }
   .pill-good { background: var(--green-pale); color: var(--green-dark); }
 
-  /* ── ALTERNATIVES ── */
   .alt-section { max-width: 480px; margin: 0 auto; padding: 0 24px 32px; }
   .alt-card {
     background: var(--green-wash); border-radius: var(--radius);
@@ -182,9 +177,6 @@
   .alt-sub  { font-size: 12px; color: var(--text-light); margin-top: 2px; }
   .alt-arrow { color: var(--text-light); font-size: 18px; }
 
-  /* ══════════════════════════════════════════════════════
-     SURVEY TEASER SECTION
-  ══════════════════════════════════════════════════════ */
   .survey-teaser {
     max-width: 480px; margin: 0 auto;
     padding: 0 24px 40px;
@@ -256,9 +248,6 @@
     display: flex; align-items: center; gap: 5px;
   }
 
-  /* ══════════════════════════════════════════════════════
-     SURVEY OVERLAY / INLINE PANEL
-  ══════════════════════════════════════════════════════ */
   .survey-panel {
     display: none;
     max-width: 480px; margin: 0 auto;
@@ -266,7 +255,6 @@
   }
   .survey-panel.open { display: block; }
 
-  /* Progress */
   .survey-progress { margin-bottom: 16px; }
   .progress-bar-track {
     height: 3px; background: var(--sand-dark);
@@ -288,7 +276,6 @@
   }
   .close-survey:hover { color: var(--text-dark); }
 
-  /* Step cards */
   .step-card {
     background: #fff; border-radius: 20px;
     border: 1px solid var(--sand-dark); padding: 28px;
@@ -315,7 +302,6 @@
   }
   .step-sub { font-size: 13px; color: var(--text-light); margin-bottom: 20px; line-height: 1.5; }
 
-  /* Choices */
   .choices { display: flex; flex-direction: column; gap: 9px; margin-bottom: 6px; }
   .choice-btn {
     display: flex; align-items: center; gap: 12px;
@@ -338,7 +324,6 @@
   .choice-btn.correct .choice-badge { opacity: 1; background: var(--green-pale); color: var(--green-dark); }
   .choice-btn.wrong   .choice-badge { opacity: 1; background: #fddcdc; color: var(--coral); }
 
-  /* Feedback */
   .feedback-box {
     margin-top: 16px; border-radius: 10px; padding: 16px 18px;
     display: none; opacity: 0; transition: opacity 0.3s;
@@ -349,7 +334,6 @@
   .feedback-box .feedback-head { font-weight: 600; font-size: 13px; margin-bottom: 5px; }
   .feedback-box p { font-size: 13px; line-height: 1.6; color: var(--text-dark); }
 
-  /* Next btn */
   .next-btn {
     display: none; margin-top: 16px;
     background: var(--green-dark); color: #fff; border: none; cursor: pointer;
@@ -360,7 +344,6 @@
   .next-btn:hover { transform: translateY(-1px); background: var(--green-mid); }
   .next-btn.show  { display: inline-flex; align-items: center; gap: 7px; }
 
-  /* Summary list */
   .summary-items { list-style: none; padding: 0; margin: 14px 0; }
   .summary-items li {
     display: flex; align-items: flex-start; gap: 10px;
@@ -369,7 +352,6 @@
   .summary-items li:last-child { border-bottom: none; }
   .summary-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green-soft); flex-shrink: 0; margin-top: 5px; }
 
-  /* Grade picker */
   .grade-picker { display: flex; gap: 8px; margin: 16px 0; flex-wrap: wrap; }
   .grade-btn {
     flex: 1; min-width: 46px;
@@ -382,12 +364,10 @@
   .grade-btn[data-g="E"] { color: var(--coral); }
   .grade-btn:hover, .grade-btn.selected { border-color: currentColor; background: #fff; transform: scale(1.06); }
 
-  /* Scale row (survey) */
   .scale-row { display: flex; gap: 4px; margin: 14px 0; }
   .scale-seg { flex: 1; height: 7px; border-radius: 4px; transition: opacity 0.3s; }
   .scale-seg.dim { opacity: 0.18; }
 
-  /* Reveal */
   .reveal-score {
     display: flex; align-items: center; gap: 16px;
     background: var(--green-dark); border-radius: 14px; padding: 20px;
@@ -400,7 +380,6 @@
   .reveal-info h3 { font-size: 15px; font-weight: 600; margin-bottom: 5px; }
   .reveal-info p  { font-size: 12px; opacity: 0.7; line-height: 1.5; }
 
-  /* Final */
   .final-stamp { text-align: center; padding: 24px 16px; }
   .stamp-circle {
     width: 64px; height: 64px; border-radius: 50%;
@@ -430,14 +409,12 @@
   @keyframes pop { 0%{transform:scale(0.8);opacity:0} 60%{transform:scale(1.06)} 100%{transform:scale(1);opacity:1} }
   .pop { animation: pop 0.3s ease forwards; }
 
-  /* ── FOOTER ── */
   .footer {
     background: var(--green-dark); color: rgba(255,255,255,0.5);
     text-align: center; padding: 24px; font-size: 12px; line-height: 1.8;
   }
   .footer strong { color: rgba(255,255,255,0.8); }
 
-  /* ── ENTRY ANIMATIONS ── */
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(20px); }
     to   { opacity: 1; transform: translateY(0); }
@@ -460,7 +437,6 @@
 </head>
 <body>
 
-<!-- HERO -->
 <section class="hero">
   <div class="hero-inner">
     <div class="tag">Eco-Score — Product details</div>
@@ -480,7 +456,6 @@
   </div>
 </section>
 
-<!-- SCALE -->
 <section class="scale-section">
   <div class="section-title">How the scale works</div>
   <div class="scale-bar">
@@ -493,7 +468,6 @@
   <p class="scale-desc">The score is based on raw material sourcing, energy use in production, transport distance, estimated garment lifespan, and end-of-life recyclability.</p>
 </section>
 
-<!-- DETAIL CARDS -->
 <section class="details-section">
   <div class="section-title">Full breakdown</div>
   <div class="card">
@@ -549,7 +523,6 @@
   </div>
 </section>
 
-<!-- ALTERNATIVES -->
 <section class="alt-section">
   <div class="section-title">Better alternatives</div>
   <a class="alt-card" href="#">
@@ -578,9 +551,6 @@
   </a>
 </section>
 
-<!-- ══════════════════════════════════════════════════════
-     SURVEY TEASER — appears after alternatives
-══════════════════════════════════════════════════════ -->
 <section class="survey-teaser" id="surveyTeaser">
   <div class="teaser-card">
     <div class="teaser-eyebrow">
@@ -605,9 +575,6 @@
   </div>
 </section>
 
-<!-- ══════════════════════════════════════════════════════
-     SURVEY PANEL — slides in below teaser
-══════════════════════════════════════════════════════ -->
 <section class="survey-panel" id="surveyPanel">
 
   <div class="survey-progress">
@@ -620,7 +587,6 @@
     </div>
   </div>
 
-  <!-- STEP 1 -->
   <div class="step-card" id="step-1">
     <div class="step-type type-question">Factor 1 · Material</div>
     <div class="step-question">Quick — which material uses more water to produce?</div>
@@ -640,7 +606,6 @@
     <button class="next-btn" id="next-1" onclick="goTo(2)">Next → <span>Polyester's hidden cost</span></button>
   </div>
 
-  <!-- STEP 2 -->
   <div class="step-card" id="step-2">
     <div class="step-type type-question">Factor 1 · Material</div>
     <div class="step-question">So polyester wins on water — what's its hidden cost?</div>
@@ -663,7 +628,6 @@
     <button class="next-btn" id="next-2" onclick="goTo(3)">Next → <span>Summary</span></button>
   </div>
 
-  <!-- SUMMARY 1 -->
   <div class="step-card" id="step-3">
     <div class="step-type type-summary">✦ What you've learned so far</div>
     <div class="step-question">Material is a trade-off, not a simple answer.</div>
@@ -675,7 +639,6 @@
     <button class="next-btn show" onclick="goTo(4)">Got it → <span>Factor 2: Production</span></button>
   </div>
 
-  <!-- STEP 4 -->
   <div class="step-card" id="step-4">
     <div class="step-type type-question">Factor 2 · Production</div>
     <div class="step-question">Same shirt, two factories. Which is likely greener?</div>
@@ -695,7 +658,6 @@
     <button class="next-btn" id="next-4" onclick="goTo(5)">Next → <span>Transport</span></button>
   </div>
 
-  <!-- STEP 5 -->
   <div class="step-card" id="step-5">
     <div class="step-type type-question">Factor 3 · Transport</div>
     <div class="step-question">A shirt travels 8,000 km by ship. How much CO₂ does that add?</div>
@@ -717,7 +679,6 @@
     <button class="next-btn" id="next-5" onclick="goTo(6)">Next → <span>Summary</span></button>
   </div>
 
-  <!-- SUMMARY 2 -->
   <div class="step-card" id="step-6">
     <div class="step-type type-summary">✦ Halfway check-in</div>
     <div class="step-question">You're reading labels better already.</div>
@@ -729,7 +690,6 @@
     <button class="next-btn show" onclick="goTo(7)">Keep going → <span>Factor 4: Washing</span></button>
   </div>
 
-  <!-- STEP 7 -->
   <div class="step-card" id="step-7">
     <div class="step-type type-question">Factor 4 · Usage phase</div>
     <div class="step-question">Where does most of a garment's lifetime carbon come from?</div>
@@ -751,7 +711,6 @@
     <button class="next-btn" id="next-7" onclick="goTo(8)">Next → <span>Longevity</span></button>
   </div>
 
-  <!-- STEP 8 -->
   <div class="step-card" id="step-8">
     <div class="step-type type-question">Factor 5 · Longevity</div>
     <div class="step-question">Shirt A lasts 2 years. Shirt B lasts 8 years and costs 3× more. Which has a lower footprint per wear?</div>
@@ -770,7 +729,6 @@
     <button class="next-btn" id="next-8" onclick="goTo(9)">Next → <span>End of life</span></button>
   </div>
 
-  <!-- STEP 9 -->
   <div class="step-card" id="step-9">
     <div class="step-type type-question">Factor 6 · End of life</div>
     <div class="step-question">You drop a polyester shirt in a textile recycling bin. What actually happens?</div>
@@ -792,7 +750,6 @@
     <button class="next-btn" id="next-9" onclick="goTo(10)">Next → <span>Full summary</span></button>
   </div>
 
-  <!-- SUMMARY 3 -->
   <div class="step-card" id="step-10">
     <div class="step-type type-summary">✦ You now know all 6 factors</div>
     <div class="step-question">Here's your full mental model.</div>
@@ -807,7 +764,6 @@
     <button class="next-btn show" onclick="goTo(11)">Now → <span>Guess the score</span></button>
   </div>
 
-  <!-- STEP 11 — GUESS -->
   <div class="step-card" id="step-11">
     <div class="step-type type-reveal">The moment of truth</div>
     <div class="step-question">What Eco-Score would you give this shirt?</div>
@@ -827,7 +783,6 @@
     <button class="next-btn" id="next-11" onclick="goTo(12)">See the real score →</button>
   </div>
 
-  <!-- STEP 12 — REVEAL -->
   <div class="step-card" id="step-12">
     <div class="step-type type-reveal">✦ Real Eco-Score</div>
     <div class="step-question">Here's what the database says.</div>
@@ -849,7 +804,6 @@
     <button class="next-btn show" onclick="goTo(13)">Finish →</button>
   </div>
 
-  <!-- STEP 13 — FINAL -->
   <div class="step-card" id="step-13">
     <div class="final-stamp">
       <div class="stamp-circle">🌿</div>
@@ -867,9 +821,8 @@
     </div>
   </div>
 
-</section><!-- /survey-panel -->
+</section>
 
-<!-- FOOTER -->
 <footer class="footer">
   <strong>Eco-Score</strong> — prototype v0.1<br>
   Data on this page is illustrative and for demonstration purposes only.<br>
@@ -877,92 +830,89 @@
 </footer>
 
 <script>
-  // Score bar
   window.addEventListener('load', () => {
     setTimeout(() => { document.getElementById('scoreBar').style.width = '20%'; }, 600);
   });
 
-  // ── Survey state ──────────────────────────────────────────
-  const TOTAL_STEPS = 13;
-  let currentStep = 0;
-  let userGrade = null;
+  const totalQuestions = 13;
+  let activeStep = 0;
+  let guessedGrade = null;
 
   function openSurvey() {
-    const teaser = document.getElementById('surveyTeaser');
-    const panel  = document.getElementById('surveyPanel');
-    teaser.style.display = 'none';
-    panel.classList.add('open');
+    const teaserSection = document.getElementById('surveyTeaser');
+    const panelSection  = document.getElementById('surveyPanel');
+    teaserSection.style.display = 'none';
+    panelSection.classList.add('open');
     goTo(1);
-    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    panelSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function closeSurvey() {
     document.getElementById('surveyPanel').classList.remove('open');
     document.getElementById('surveyTeaser').style.display = 'block';
-    // reset
     restartSurvey(true);
     document.getElementById('surveyTeaser').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function goTo(n) {
-    if (currentStep > 0) {
-      const prev = document.getElementById('step-' + currentStep);
-      if (prev) { prev.classList.remove('visible'); setTimeout(() => prev.classList.remove('active'), 350); }
+    if (activeStep > 0) {
+      const prevCard = document.getElementById('step-' + activeStep);
+      if (prevCard) { prevCard.classList.remove('visible'); setTimeout(() => prevCard.classList.remove('active'), 350); }
     }
-    currentStep = n;
-    updateProgress(n);
+    activeStep = n;
+    refreshProgress(n);
     setTimeout(() => {
-      const card = document.getElementById('step-' + n);
-      if (!card) return;
-      card.classList.add('active');
-      card.getBoundingClientRect();
-      setTimeout(() => card.classList.add('visible'), 20);
-      card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const currentCard = document.getElementById('step-' + n);
+      if (!currentCard) return;
+      currentCard.classList.add('active');
+      currentCard.getBoundingClientRect();
+      setTimeout(() => currentCard.classList.add('visible'), 20);
+      currentCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 380);
   }
 
-  function updateProgress(n) {
-    const pct = ((n - 1) / TOTAL_STEPS) * 100;
-    document.getElementById('progressFill').style.width = pct + '%';
-    document.getElementById('progressLabel').textContent = `Step ${n} of ${TOTAL_STEPS}`;
+  function refreshProgress(n) {
+    const percentage = ((n - 1) / totalQuestions) * 100;
+    document.getElementById('progressFill').style.width = percentage + '%';
+    document.getElementById('progressLabel').textContent = `Step ${n} of ${totalQuestions}`;
   }
 
   function choose(btn, isCorrect, stepNum) {
-    const card = document.getElementById('step-' + stepNum);
-    card.querySelectorAll('.choice-btn').forEach(b => {
+    const cardSection = document.getElementById('step-' + stepNum);
+    cardSection.querySelectorAll('.choice-btn').forEach(b => {
       b.classList.add(b === btn ? (isCorrect ? 'correct' : 'wrong') : 'neutral');
       b.disabled = true;
     });
-    const fb = document.getElementById('fb-' + stepNum);
-    if (fb) { fb.classList.add('show', isCorrect ? 'good' : 'ok'); }
-    const nextBtn = document.getElementById('next-' + stepNum);
-    if (nextBtn) nextBtn.classList.add('show');
+    const feedbackElement = document.getElementById('fb-' + stepNum);
+    if (feedbackElement) { feedbackElement.classList.add('show', isCorrect ? 'good' : 'ok'); }
+    const nextButton = document.getElementById('next-' + stepNum);
+    if (nextButton) nextButton.classList.add('show');
   }
 
   function pickGrade(btn) {
     document.querySelectorAll('.grade-btn').forEach(b => b.classList.remove('selected', 'pop'));
     btn.classList.add('selected', 'pop');
-    userGrade = btn.dataset.g;
-    const fb = document.getElementById('fb-11');
-    const nextBtn = document.getElementById('next-11');
-    const msgs = {
+    guessedGrade = btn.dataset.g;
+    const feedbackDiv = document.getElementById('fb-11');
+    const submitBtn = document.getElementById('next-11');
+    const responses = {
       'A': { t: '🌿 Optimistic! A is top tier — recycled materials, local production, long lifespan. This shirt misses on every factor.', c: 'ok' },
       'B': { t: '🙂 Close in spirit, but B requires at least 2 strong factors. This shirt has none.', c: 'ok' },
       'C': { t: '👀 C is average. This shirt is below average — high-carbon material, distant production, short lifespan.', c: 'ok' },
       'D': { t: '✓ Well reasoned! D reflects high-impact material, energy-intensive production, and short lifespan — all three working against it.', c: 'good' },
       'E': { t: '🔥 Almost — E is for the very worst (e.g. leather from Brazil + air freight). This shirt is bad, not the absolute worst.', c: 'ok' },
     };
-    const m = msgs[userGrade];
-    fb.textContent = m.t;
-    fb.className = `feedback-box show ${m.c}`;
-    fb.style.display = 'block';
-    nextBtn.classList.add('show');
+    const response = responses[guessedGrade];
+    feedbackDiv.textContent = response.t;
+    feedbackDiv.className = `feedback-box show ${response.c}`;
+    feedbackDiv.style.display = 'block';
+    submitBtn.classList.add('show');
     const gapDiv = document.getElementById('gapMessage');
-    if (userGrade === 'D') {
+    if (guessedGrade === 'D') {
       gapDiv.textContent = '✓ You nailed it. The reasoning you built through this survey matched the actual score.';
       gapDiv.style.cssText = 'font-size:13px;padding:13px 15px;border-radius:10px;margin-bottom:14px;line-height:1.6;background:#eef7f2;color:#1e4d3a;border-left:3px solid #4a9070';
     } else {
-      gapDiv.textContent = `You guessed ${userGrade}, the real score is D. The gap is usually one overlooked factor — here, longevity and production energy both work against this garment.`;
+      gapDiv.textContent = `You guessed ${guessedGrade}, the real score is D. The gap is usually one overlooked factor — here, longevity and production energy both work against this garment.`;
       gapDiv.style.cssText = 'font-size:13px;padding:13px 15px;border-radius:10px;margin-bottom:14px;line-height:1.6;background:#fef3d7;color:#7a4f00;border-left:3px solid #d4820a';
     }
   }
@@ -980,7 +930,7 @@
       b.classList.remove('show');
     });
     document.querySelectorAll('.grade-btn').forEach(b => b.classList.remove('selected','pop'));
-    userGrade = null; currentStep = 0;
+    guessedGrade = null; activeStep = 0;
     if (!silent) goTo(1);
   }
 </script>
